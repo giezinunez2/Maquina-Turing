@@ -133,8 +133,14 @@ namespace LYA1_SINTAXIS1
             match("printf");
             match("(");
             match(Tipos.Cadena);
-            match(",");
-            match(Tipos.Identificador);
+            if (getContenido() == ",")
+            {
+                match (",");
+            }
+            else 
+            {
+                match(Tipos.Identificador);
+            }
             match(")");
             match(";");
         }
@@ -144,8 +150,14 @@ namespace LYA1_SINTAXIS1
             match("scanf");
             match("(");
             match(Tipos.Cadena);
-            match(",");
-            match(Tipos.Identificador);
+            if (getContenido() == ",")
+            {
+                match (",");
+            }
+            else 
+            {
+                match(Tipos.Identificador);
+            }
             match(")");
             match(";");
         }

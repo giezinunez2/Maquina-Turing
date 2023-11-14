@@ -13,14 +13,16 @@ void main()
     printf("\nHola mundo");
     printf("\n============");
     printf("\nRadio = ");
-    scanf("%i");
+    printf ("\nRadio",radio);
+    radio + = 6;
+    scanf("%i",&radio);
 
     radio = (3 + 5) * 8 - (10 - 4) / 2;
-    printf("\nRadio = ", radio); // 61
+    printf("\nRadio = ", radio); 
     radio += 2;
     printf("\nRadio = ",radio);
     radio + = 8;
-    printf("\nRadio = ", radio); // 63
+    printf("\nRadio = ", radio);
     z = (a + b) * c;
 
     if ((3 + 5) * 8 > z)

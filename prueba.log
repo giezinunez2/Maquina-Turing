@@ -55,4 +55,4 @@ printf = Identificador
 ( = Caracter
 "\nHola mundo" = Cadena
 ) = Caracter
-Error Sintaxis: Se espera un ,
+Error Sintaxis: Se espera un Identificador
