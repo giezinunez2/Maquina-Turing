@@ -132,12 +132,23 @@ namespace LYA1_SINTAXIS1
         {
             match("printf");
             match("(");
-            match(Tipos.Cadena);
-            if (getContenido() == ",")
+            if (getContenido() == "\"")
             {
-                match (",");
+                match(Tipos.Cadena);
             }
-            else 
+            else
+            {
+                match(Tipos.Identificador);
+            }
+            if (getContenido() == ", ")
+            {
+                match(",");
+            }
+            if (getContenido() == "\"")
+            {
+                match(Tipos.Cadena);
+            }
+            else
             {
                 match(Tipos.Identificador);
             }
@@ -149,12 +160,23 @@ namespace LYA1_SINTAXIS1
         {
             match("scanf");
             match("(");
-            match(Tipos.Cadena);
-            if (getContenido() == ",")
+            if (getContenido() == "\"")
             {
-                match (",");
+                match(Tipos.Cadena);
             }
-            else 
+            else
+            {
+                match(Tipos.Identificador);
+            }
+            if (getContenido() == ", ")
+            {
+                match(Tipos.Cadena);
+            }
+            if (getContenido() == "\"")
+            {
+                match(Tipos.Cadena);
+            }
+            else
             {
                 match(Tipos.Identificador);
             }
@@ -176,14 +198,7 @@ namespace LYA1_SINTAXIS1
             }
             else if (getClasificacion() == Tipos.IncrementoFactor)
             {
-                if(getContenido() == "++") 
-                {
-                   match("++");
-                }
-            else if (getContenido()== "+=")
-            {
-                match ("+=");
-            }
+
             }
             else
             {
