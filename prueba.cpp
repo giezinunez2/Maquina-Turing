@@ -14,7 +14,7 @@ void main()
     printf("\n============");
     printf("\nRadio = ");
     printf ("\nRadio",radio);
-    radio + = 6;
+    radio = radio;
     scanf("%i",&radio);
 
     radio = (3 + 5) * 8 - (10 - 4) / 2;
