@@ -132,54 +132,29 @@ namespace LYA1_SINTAXIS1
         {
             match("printf");
             match("(");
-            if (getContenido() == "\"")
-            {
-                match(Tipos.Cadena);
-            }
-            else
-            {
-                match(Tipos.Identificador);
-            }
-            if (getContenido() == ", ")
-            {
-                match(",");
-            }
-            if (getContenido() == "\"")
-            {
-                match(Tipos.Cadena);
-            }
-            else
-            {
-                match(Tipos.Identificador);
-            }
-            match(")");
+        if (getClasificacion() == Tipos.Cadena)
+        {
+            match(Tipos.Cadena);
+        }
+            match (")");
             match(";");
         }
-        //Scanf -> scanf(cadena);
+        // Scanf -> scanf(cadena, &Identificador);
         private void Scanf()
         {
             match("scanf");
             match("(");
-            if (getContenido() == "\"")
+
+            match(Tipos.Cadena);
+
+           
+            if (getContenido() == ",")
             {
-                match(Tipos.Cadena);
+                match(","); 
+                match("&"); 
+                match(Tipos.Identificador); 
             }
-            else
-            {
-                match(Tipos.Identificador);
-            }
-            if (getContenido() == ", ")
-            {
-                match(Tipos.Cadena);
-            }
-            if (getContenido() == "\"")
-            {
-                match(Tipos.Cadena);
-            }
-            else
-            {
-                match(Tipos.Identificador);
-            }
+
             match(")");
             match(";");
         }
@@ -204,8 +179,8 @@ namespace LYA1_SINTAXIS1
             {
                 match("=");
                 Expresion();
+                match(";");
             }
-            match(";");
         }
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
