@@ -127,7 +127,7 @@ namespace LYA1_SINTAXIS1
                 Asignacion();
             }
         }
-      // Printf -> printf(cadena(, Identificador)?);
+        // Printf -> printf(cadena(, Identificador)?);
         private void Printf()
 
         {
@@ -149,7 +149,7 @@ namespace LYA1_SINTAXIS1
             match(";");
         }
 
-// Scanf -> scanf(cadena, &Identificador);
+        // Scanf -> scanf(cadena, &Identificador);
         private void Scanf()
         {
             match("scanf");
@@ -157,12 +157,12 @@ namespace LYA1_SINTAXIS1
 
             match(Tipos.Cadena);
 
-           
+
             if (getContenido() == ",")
             {
-                match(","); 
-                match("&"); 
-                match(Tipos.Identificador); 
+                match(",");
+                match("&");
+                match(Tipos.Identificador);
             }
 
             match(")");
@@ -171,28 +171,36 @@ namespace LYA1_SINTAXIS1
 
 
         //Asignacion -> Identificador (++ | --) | (= Expresion);
-        private void Asignacion()
-        {
-            match(Tipos.Identificador);
-            if (getClasificacion() == Tipos.OperadorTermino)
-            {
-                match(Tipos.OperadorTermino);
-            }
-            else if (getClasificacion() == Tipos.IncrementoTermino)
-            {
+private void Asignacion()
+{
+    match(Tipos.Identificador);
 
-            }
-            else if (getClasificacion() == Tipos.IncrementoFactor)
-            {
+    if (getClasificacion() == Tipos.OperadorTermino)
+    {
+        // Lógica para operador de término
+        match(Tipos.OperadorTermino);
+    }
+    else if (getClasificacion() == Tipos.IncrementoTermino)
+    {
+      
+        match(Tipos.IncrementoTermino);
+    }
+    else if (getClasificacion() == Tipos.IncrementoFactor)
+    {
+        
+        match(Tipos.IncrementoFactor);
+    }
+    else
+    {
+        
+        match("=");
+        Expresion();
+    }
 
-            }
-            else
-            {
-                match("=");
-                Expresion();
-            }
-            match(";");
-        }
+    match(";");
+}
+
+        
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
         private void If()
