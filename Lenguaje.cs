@@ -129,32 +129,33 @@ namespace LYA1_SINTAXIS1
         }
         //Printf -> printf(cadena);
         private void Printf()
+      // Printf -> printf(cadena(, Identificador)?);
+
         {
             match("printf");
             match("(");
-        if (getClasificacion() == Tipos.Cadena)
-        {
-            match(Tipos.Cadena);
-        }
-            match (")");
+
+            if (getClasificacion() == Tipos.Cadena)
+            {
+                match(Tipos.Cadena);
+
+                if (getContenido() == ",")
+                {
+                    match(",");
+                    match(Tipos.Identificador);
+                }
+            }
+
+            match(")");
             match(";");
         }
-        // Scanf -> scanf(cadena, &Identificador);
+
+        //Scanf -> scanf(cadena);
         private void Scanf()
         {
             match("scanf");
             match("(");
-
             match(Tipos.Cadena);
-
-           
-            if (getContenido() == ",")
-            {
-                match(","); 
-                match("&"); 
-                match(Tipos.Identificador); 
-            }
-
             match(")");
             match(";");
         }
@@ -179,8 +180,8 @@ namespace LYA1_SINTAXIS1
             {
                 match("=");
                 Expresion();
-                match(";");
             }
+            match(";");
         }
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
