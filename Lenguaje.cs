@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 /*
-    Requerimiento 1: Printf -> printf(cadena(, Identificador)?);
+    Requerimiento 1: Printf -> printf(cadena(, Identificador));
     Requerimiento 2: Scanf -> scanf(cadena,&Identificador);
     Requerimiento 3: Agregar a la Asignacion +=, -=, *=. /=, %=
                      Ejemplo:
@@ -127,9 +127,8 @@ namespace LYA1_SINTAXIS1
                 Asignacion();
             }
         }
-        //Printf -> printf(cadena);
-        private void Printf()
       // Printf -> printf(cadena(, Identificador)?);
+        private void Printf()
 
         {
             match("printf");
@@ -150,15 +149,26 @@ namespace LYA1_SINTAXIS1
             match(";");
         }
 
-        //Scanf -> scanf(cadena);
+// Scanf -> scanf(cadena, &Identificador);
         private void Scanf()
         {
             match("scanf");
             match("(");
+
             match(Tipos.Cadena);
+
+           
+            if (getContenido() == ",")
+            {
+                match(","); 
+                match("&"); 
+                match(Tipos.Identificador); 
+            }
+
             match(")");
             match(";");
         }
+
 
         //Asignacion -> Identificador (++ | --) | (= Expresion);
         private void Asignacion()
