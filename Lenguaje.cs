@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 /*
-    Requerimiento 1: Printf -> printf(cadena(, Identificador));
+    Requerimiento 1: Printf -> printf(cadena(, Identificador)?);
     Requerimiento 2: Scanf -> scanf(cadena,&Identificador);
     Requerimiento 3: Agregar a la Asignacion +=, -=, *=. /=, %=
                      Ejemplo:
@@ -127,80 +127,83 @@ namespace LYA1_SINTAXIS1
                 Asignacion();
             }
         }
-        // Printf -> printf(cadena(, Identificador)?);
+        //Printf -> printf(cadena);
         private void Printf()
 
         {
             match("printf");
             match("(");
+            match(Tipos.Cadena);
 
-            if (getClasificacion() == Tipos.Cadena)
+            if (getContenido() == ",")
             {
-                match(Tipos.Cadena);
-
-                if (getContenido() == ",")
-                {
-                    match(",");
-                    match(Tipos.Identificador);
-                }
+                match(",");
+                match(Tipos.Identificador);
             }
-
             match(")");
             match(";");
         }
-
-        // Scanf -> scanf(cadena, &Identificador);
+        //Scanf -> scanf(cadena);
         private void Scanf()
         {
             match("scanf");
             match("(");
-
             match(Tipos.Cadena);
-
-
             if (getContenido() == ",")
             {
                 match(",");
                 match("&");
                 match(Tipos.Identificador);
             }
-
             match(")");
             match(";");
+
         }
 
-
         //Asignacion -> Identificador (++ | --) | (= Expresion);
-private void Asignacion()
-{
-    match(Tipos.Identificador);
+        private void Asignacion()
+        {
+            match(Tipos.Identificador);
+            if (getClasificacion() == Tipos.OperadorTermino)
+            {
+                match(Tipos.OperadorTermino);
+            }
+            else if (getClasificacion() == Tipos.IncrementoTermino)
+            {
 
-    if (getClasificacion() == Tipos.OperadorTermino)
-    {
-        // Lógica para operador de término
-        match(Tipos.OperadorTermino);
-    }
-    else if (getClasificacion() == Tipos.IncrementoTermino)
-    {
-      
-        match(Tipos.IncrementoTermino);
-    }
-    else if (getClasificacion() == Tipos.IncrementoFactor)
-    {
-        
-        match(Tipos.IncrementoFactor);
-    }
-    else
-    {
-        
-        match("=");
-        Expresion();
-    }
+            }
+            else if (getClasificacion() == Tipos.IncrementoFactor)
+            {
 
-    match(";");
-}
-
-        
+              if (getContenido() == "+=")
+                {
+                    match("+=");
+                }
+                else if (getContenido() == "-=")
+                {
+                    match("-=");
+                }
+                else if (getContenido() == "*=")
+                {
+                    match("*=");
+                }
+                else if (getContenido() == "/=")
+                {
+                    match("/=");
+                }
+                else if (getContenido() == "%=")
+                {
+                    match("%=");
+                }
+                Expresion();
+            }
+            else
+            {
+                match("=");
+                Expresion();
+            }
+            match(";");
+        }
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
         private void If()
@@ -225,17 +228,17 @@ private void Asignacion()
             match(Tipos.OperadorRelacional);
             Expresion();
         }
-        //While -> while(Condicion) bloque de instrucciones | instruccion
+        //While -> while(Condicion) bloqueInstrucciones | Instruccion
         private void While()
         {
 
         }
-        //Do -> do bloque de instrucciones | intruccion while(Condicion)
+        //Do -> do bloqueInstrucciones | Intruccion while(Condicion);
         private void Do()
         {
 
         }
-        //For -> for(Asignacion Condicion; Incremento) Bloque de instruccones | Intruccion 
+        //For -> for(Asignacion Condicion; Incremento) BloqueInstruccones | Intruccion 
         private void For()
         {
 

@@ -39,5 +39,4 @@ x = Identificador
 ; = FinSentencia
 x = Identificador
 += = IncrementoTermino
-( = Caracter
 Error Sintaxis: Se espera un ;
