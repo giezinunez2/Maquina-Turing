@@ -175,7 +175,7 @@ namespace LYA1_SINTAXIS1
             else if (getClasificacion() == Tipos.IncrementoFactor)
             {
 
-              if (getContenido() == "+=")
+                if (getContenido() == "+=")
                 {
                     match("+=");
                 }
@@ -219,6 +219,19 @@ namespace LYA1_SINTAXIS1
             else
             {
                 Instruccion();
+            }
+            if (getContenido() == "else")
+            {
+                match("else");
+                if (getContenido() == "{")
+                {
+                    bloqueInstrucciones();
+                }
+                else
+                {
+                    Instruccion();
+                }
+
             }
         }
         //Condicion -> Expresion operadoRelacional Expresion
