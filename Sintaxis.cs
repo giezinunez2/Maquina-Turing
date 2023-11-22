@@ -23,7 +23,7 @@ namespace LYA1_SINTAXIS1
             }
             else
             {
-                throw new Error("Sintaxis: Se espera un "+espera,log);
+                throw new Error("Sintaxis: Se espera un " + espera, log);
             }
         }
         public void match(Tipos espera)
@@ -34,8 +34,9 @@ namespace LYA1_SINTAXIS1
             }
             else
             {
-                throw new Error("Sintaxis: Se espera un "+espera,log);
+                throw new Error($"Sintaxis: Se espera un '{espera}'en la linea {linea}.", log);
             }
         }
     }
 }
+

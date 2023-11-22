@@ -254,8 +254,20 @@ namespace LYA1_SINTAXIS1
         //For -> for(Asignacion Condicion; Incremento) BloqueInstruccones | Intruccion 
         private void For()
         {
-
+            match("for");
+            match("(");
+            Condicion();
+            match(")");
+            if (getContenido() == "{")
+            {
+                bloqueInstrucciones();
+            }
+            else
+            {
+                Instruccion();
+            }
         }
+
         //Incremento -> Identificador ++ | --
         private void Incremento()
         {
