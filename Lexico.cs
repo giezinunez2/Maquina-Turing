@@ -10,7 +10,7 @@ namespace LYA1_SINTAXIS1
     {
         const int F = -1;
         const int E = -2;
-       public int linea;
+       protected int linea;
         private StreamReader archivo;
         protected StreamWriter log;
 

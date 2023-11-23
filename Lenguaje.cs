@@ -175,6 +175,30 @@ namespace LYA1_SINTAXIS1
             else if (getClasificacion() == Tipos.IncrementoFactor)
             {
 
+                if (getContenido() == "+=")
+                {
+                    match("+=");
+                }
+                else if (getContenido() == "-=")
+                {
+                    match("-=");
+                }
+                else if (getContenido() == "*=")
+                {
+                    match("*=");
+                }
+                else if (getContenido() == "/=")
+                {
+                    match("/=");
+                }
+                else if (getContenido() == "%=")
+                {
+                    match("%=");
+                }
+                Expresion();
+            }
+            else
+            {
                 match("=");
                 Expresion();
             }
@@ -219,12 +243,40 @@ namespace LYA1_SINTAXIS1
         //While -> while(Condicion) bloqueInstrucciones | Instruccion
         private void While()
         {
+            {
+                match("while");
+                match("(");
+                Condicion();
+                match(")");
+                if (getContenido() == "{")
+                {
+                    bloqueInstrucciones();
+                }
+                else
+                {
+                    Instruccion();
+                }
+            }
+
 
         }
         //Do -> do bloqueInstrucciones | Intruccion while(Condicion);
         private void Do()
         {
-
+            match("do");
+            if (getContenido() == "{")
+            {
+                bloqueInstrucciones();
+            }
+            else
+            {
+                Instruccion();
+            }
+            match("while");
+            match("(");
+            Condicion();
+            match(")");
+            match(";");
         }
         //For -> for(Asignacion Condicion; Incremento) BloqueInstruccones | Intruccion 
         private void For()
@@ -246,6 +298,8 @@ namespace LYA1_SINTAXIS1
         //Incremento -> Identificador ++ | --
         private void Incremento()
         {
+            match(Tipos.Identificador);
+            match(Tipos.OperadorTermino);
 
         }
         //Main      -> void main() bloqueInstrucciones
