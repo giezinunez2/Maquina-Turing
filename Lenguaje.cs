@@ -43,11 +43,14 @@ namespace LYA1_SINTAXIS1
             match("#");
             match("include");
             match("<");
-            match(Tipos.Identificador);
-            if (getContenido() == ".")
+            if (getClasificacion() == Tipos.Identificador)
             {
-                match(".");
-                match("h");
+                match(Tipos.Identificador);
+                if (getContenido() == ".")
+                {
+                    match(".");
+                    match("h");
+                }
             }
             match(">");
             if (getContenido() == "#")
