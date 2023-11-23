@@ -30,7 +30,3 @@ main = Identificador
 ) = Caracter
 { = Inicio
 y = Identificador
-= = Asignacion
-10 = Numero
-; = FinSentencia
-Error Sintaxis: Se espera un 'Identificador'en la linea 9.

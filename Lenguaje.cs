@@ -39,18 +39,15 @@ namespace LYA1_SINTAXIS1
         }
         //Librerias -> #include<identificador(.h)?> Librerias?
         private void Librerias()
-        {
+            {
             match("#");
             match("include");
             match("<");
-            if (getClasificacion() == Tipos.Identificador)
+            match(Tipos.Identificador);
+            if (getContenido() == ".")
             {
-                match(Tipos.Identificador);
-                if (getContenido() == ".")
-                {
-                    match(".");
-                    match("h");
-                }
+                match(".");
+                match("h");
             }
             match(">");
             if (getContenido() == "#")
@@ -166,46 +163,9 @@ namespace LYA1_SINTAXIS1
         //Asignacion -> Identificador (++ | --) | (= Expresion);
         private void Asignacion()
         {
-            match(Tipos.Identificador);
-            if (getClasificacion() == Tipos.OperadorTermino)
-            {
-                match(Tipos.OperadorTermino);
-            }
-            else if (getClasificacion() == Tipos.IncrementoTermino)
-            {
-
-            }
-            else if (getClasificacion() == Tipos.IncrementoFactor)
-            {
-
-                if (getContenido() == "+=")
-                {
-                    match("+=");
-                }
-                else if (getContenido() == "-=")
-                {
-                    match("-=");
-                }
-                else if (getContenido() == "*=")
-                {
-                    match("*=");
-                }
-                else if (getContenido() == "/=")
-                {
-                    match("/=");
-                }
-                else if (getContenido() == "%=")
-                {
-                    match("%=");
-                }
-                Expresion();
-            }
-            else
-            {
-                match("=");
-                Expresion();
-            }
+            
         }
+ 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
         private void If()
