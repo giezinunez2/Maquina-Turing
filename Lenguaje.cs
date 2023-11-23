@@ -175,34 +175,9 @@ namespace LYA1_SINTAXIS1
             else if (getClasificacion() == Tipos.IncrementoFactor)
             {
 
-                if (getContenido() == "+=")
-                {
-                    match("+=");
-                }
-                else if (getContenido() == "-=")
-                {
-                    match("-=");
-                }
-                else if (getContenido() == "*=")
-                {
-                    match("*=");
-                }
-                else if (getContenido() == "/=")
-                {
-                    match("/=");
-                }
-                else if (getContenido() == "%=")
-                {
-                    match("%=");
-                }
-                Expresion();
-            }
-            else
-            {
                 match("=");
                 Expresion();
             }
-            match(";");
         }
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
