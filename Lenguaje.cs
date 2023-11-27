@@ -39,15 +39,18 @@ namespace LYA1_SINTAXIS1
         }
         //Librerias -> #include<identificador(.h)?> Librerias?
         private void Librerias()
-            {
+        {
             match("#");
             match("include");
             match("<");
-            match(Tipos.Identificador);
-            if (getContenido() == ".")
+            if (getClasificacion() == Tipos.Identificador)
             {
-                match(".");
-                match("h");
+                match(Tipos.Identificador);
+                if (getContenido() == ".")
+                {
+                    match(".");
+                    match("h");
+                }
             }
             match(">");
             if (getContenido() == "#")
@@ -163,9 +166,55 @@ namespace LYA1_SINTAXIS1
         //Asignacion -> Identificador (++ | --) | (= Expresion);
         private void Asignacion()
         {
-            
+            match(Tipos.Identificador);
+            if (getContenido() == "=")
+            {
+                match("=");
+                Expresion();
+            }
+            if (getContenido() == "++" || getContenido() == "--")
+            {
+                match(getContenido());
+            }
+
+           else  if (getClasificacion() == Tipos.IncrementoTermino)
+            {
+                match(Tipos.IncrementoTermino);
+                Expresion();
+            }
+            else if (getClasificacion() == Tipos.IncrementoFactor)
+            {
+                match(Tipos.IncrementoFactor);
+                Expresion();
+            }
+            else
+            {
+                if (getContenido() == "+=")
+                {
+                    match("+=");
+                }
+                else if (getContenido() == "-=")
+                {
+                    match("-=");
+                }
+                else if (getContenido() == "*=")
+                {
+                    match("*=");
+                }
+                else if (getContenido() == "/=")
+                {
+                    match("/=");
+                }
+                else if (getContenido() == "%=")
+                {
+                    match("%=");
+                }
+                match(Tipos.IncrementoFactor);
+                match("=");
+                Expresion();
+            }
         }
- 
+
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
         private void If()
