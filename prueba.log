@@ -33,4 +33,33 @@ y = Identificador
 = = Asignacion
 10 = Numero
 ; = FinSentencia
-Error Sintaxis: Se espera un 'Identificador'en la linea 9.
+x = Identificador
+= = Asignacion
+9 = Numero
+; = FinSentencia
+x = Identificador
++= = IncrementoTermino
+( = Caracter
+3 = Numero
++ = OperadorTermino
+5 = Numero
+) = Caracter
+* = OperadorFactor
+8 = Numero
+- = OperadorTermino
+( = Caracter
+10 = Numero
+- = OperadorTermino
+4 = Numero
+) = Caracter
+/ = OperadorFactor
+2 = Numero
+; = FinSentencia
+x = Identificador
+/= = IncrementoFactor
+( = Caracter
+y = Identificador
+- = OperadorTermino
+3 = Numero
+) = Caracter
+Error Sintaxis: Se espera un ;

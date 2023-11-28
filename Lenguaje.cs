@@ -189,6 +189,7 @@ namespace LYA1_SINTAXIS1
                     {
                         match("-=");
                     }
+                    Expresion();
                 }
             }
             else if (getClasificacion() == Tipos.IncrementoFactor)
@@ -211,10 +212,10 @@ namespace LYA1_SINTAXIS1
                     match(getContenido());
                     Expresion();
                 }
-                match(";");
             }
-
+            match(";");
         }
+
 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
