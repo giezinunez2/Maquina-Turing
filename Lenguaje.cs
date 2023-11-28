@@ -174,23 +174,27 @@ namespace LYA1_SINTAXIS1
             }
             else if (getClasificacion() == Tipos.IncrementoTermino)
             {
-             if (getContenido() == "++" || getContenido() == "--")
-            {
-                match(getContenido());
+                if (getContenido() == "++" || getContenido() == "--")
+                {
+                    match(getContenido());
+                }
+                else
+                {
+
+                    if (getContenido() == "+=")
+                    {
+                        match("+=");
+                    }
+                    else if (getContenido() == "-=")
+                    {
+                        match("-=");
+                    }
+                }
             }
-            else if (getClasificacion() == Tipos.IncrementoFactor)
+           else if (getClasificacion() == Tipos.IncrementoFactor)
             {
                 match(Tipos.IncrementoFactor);
-
-                if (getContenido() == "+=")
-                {
-                    match("+=");
-                }
-                else if (getContenido() == "-=")
-                {
-                    match("-=");
-                }
-                else if (getContenido() == "*=")
+                if (getContenido() == "*=")
                 {
                     match("*=");
                 }
@@ -205,8 +209,8 @@ namespace LYA1_SINTAXIS1
                 match(getContenido());
                 Expresion();
             }
+
         }
-    }
 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
