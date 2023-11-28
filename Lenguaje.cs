@@ -189,7 +189,7 @@ namespace LYA1_SINTAXIS1
                     {
                         match("-=");
                     }
-                    Expresion();
+                    Expresion(); 
                 }
             }
             else if (getClasificacion() == Tipos.IncrementoFactor)
@@ -215,7 +215,6 @@ namespace LYA1_SINTAXIS1
             }
             match(";");
         }
-
 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
@@ -312,15 +311,15 @@ namespace LYA1_SINTAXIS1
         //Incremento -> Identificador ++ | --
         private void Incremento()
         {
-            match(Tipos.Identificador);
-            if (getContenido() == "++" || getContenido() == "--")
-            {
-                match(getContenido());
-            }
-            match(Tipos.OperadorTermino);
-            {
-
-            }
+        match (Tipos.Identificador);
+        if (getContenido()=="++")
+        {
+           match ("++") ;
+        }
+        else if (getContenido()=="--")
+        {
+            match ("--") ;
+        }
 
         }
         //Main      -> void main() bloqueInstrucciones

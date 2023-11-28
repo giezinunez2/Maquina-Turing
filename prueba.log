@@ -56,10 +56,13 @@ x = Identificador
 2 = Numero
 ; = FinSentencia
 x = Identificador
-/= = IncrementoFactor
+-- = IncrementoTermino
+; = FinSentencia
+x = Identificador
+*= = IncrementoFactor
 ( = Caracter
-y = Identificador
+x = Identificador
 - = OperadorTermino
-3 = Numero
+7 = Numero
 ) = Caracter
 Error Sintaxis: Se espera un ;
