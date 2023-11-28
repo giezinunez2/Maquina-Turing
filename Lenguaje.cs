@@ -172,23 +172,14 @@ namespace LYA1_SINTAXIS1
                 match("=");
                 Expresion();
             }
-            if (getContenido() == "++" || getContenido() == "--")
+           else if (getClasificacion() == Tipos.IncrementoTermino)
             {
                 match(getContenido());
-            }
-
-           else  if (getClasificacion() == Tipos.IncrementoTermino)
-            {
-                match(Tipos.IncrementoTermino);
-                Expresion();
             }
             else if (getClasificacion() == Tipos.IncrementoFactor)
             {
                 match(Tipos.IncrementoFactor);
-                Expresion();
-            }
-            else
-            {
+
                 if (getContenido() == "+=")
                 {
                     match("+=");
@@ -209,8 +200,7 @@ namespace LYA1_SINTAXIS1
                 {
                     match("%=");
                 }
-                match(Tipos.IncrementoFactor);
-                match("=");
+                match(getContenido());
                 Expresion();
             }
         }
@@ -311,7 +301,14 @@ namespace LYA1_SINTAXIS1
         private void Incremento()
         {
             match(Tipos.Identificador);
+            if (getContenido() == "++" || getContenido() == "--")
+            {
+                match(getContenido());
+            }
             match(Tipos.OperadorTermino);
+            {
+
+            }
 
         }
         //Main      -> void main() bloqueInstrucciones
