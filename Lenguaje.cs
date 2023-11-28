@@ -172,7 +172,9 @@ namespace LYA1_SINTAXIS1
                 match("=");
                 Expresion();
             }
-           else if (getClasificacion() == Tipos.IncrementoTermino)
+            else if (getClasificacion() == Tipos.IncrementoTermino)
+            {
+             if (getContenido() == "++" || getContenido() == "--")
             {
                 match(getContenido());
             }
@@ -204,6 +206,7 @@ namespace LYA1_SINTAXIS1
                 Expresion();
             }
         }
+    }
 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
