@@ -296,7 +296,10 @@ namespace LYA1_SINTAXIS1
         {
             match("for");
             match("(");
+            Asignacion();
             Condicion();
+            match(";");
+            Incremento();
             match(")");
             if (getContenido() == "{")
             {
