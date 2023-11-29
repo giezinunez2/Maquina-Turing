@@ -340,7 +340,7 @@ namespace LYA1_SINTAXIS1
             Termino();
             MasTermino();
         }
-        //MasTermino -> (OperadorTermino Termino)?
+        //MasTermino -> (OperadorTermino Termino)
         private void MasTermino()
         {
             if (getClasificacion() == Tipos.OperadorTermino)
