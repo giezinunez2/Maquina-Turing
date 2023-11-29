@@ -1,26 +1,26 @@
 #include <stdio.h>
 #include <math.h>
 
-int altura,i,j;
-float x,y;
+int altura, i, j;
+float x, y;
 
 void main()
 {
     y = 10;
     x = 9;
-    x += (3 + 5) * 8 - (10 - 4) / 2; 
-    x /= (y-3);
-    x --; 
-    x *= (x-7);
-    
-    printf("\nValor de altura = ");
-    scanf("%d",&altura);
+    x += (3 + 5) * 8 - (10 - 4) / 2;
+    x /= (y - 3);
+    x--;
+    x *= (x - 7);
 
-    for (i = 1; i<=altura; i++)
+    printf("\nValor de altura = ");
+    scanf("%d", &altura);
+
+    for (i = 1; i <= altura; i++)
     {
-        for (j = 1; j<=i; j++)
+        for (j = 1; j <= i; j++)
         {
-            printf("",j);
+            printf("", j);
         }
         printf("\n");
     }
@@ -29,15 +29,14 @@ void main()
     {
         printf("-");
         i++;
-    }
-    while (i<altura*2);
+    } while (i < altura * 2);
     printf("\n");
-    for (i = 1; i<=altura; i++)
+    for (i = 1; i <= altura; i++)
     {
         j = 1;
-        while (j<=i)
-        { 
-            printf("",j);
+        while (j <= i)
+        {
+            printf("", j);
             j++;
         }
         printf("\n");
@@ -47,7 +46,6 @@ void main()
     {
         printf("-");
         i++;
-    }
-    while (i<altura*2);
+    } while (i < altura * 2);
     printf("\n");
 }

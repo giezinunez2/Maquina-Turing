@@ -165,56 +165,62 @@ namespace LYA1_SINTAXIS1
 
         //Asignacion -> Identificador (++ | --) | (= Expresion);
         private void Asignacion()
-        {
-            match(Tipos.Identificador);
-            if (getContenido() == "=")
-            {
-                match("=");
-                Expresion();
-            }
-            else if (getClasificacion() == Tipos.IncrementoTermino)
-            {
-                if (getContenido() == "++" || getContenido() == "--")
-                {
-                    match(getContenido());
-                }
-                else
-                {
+         {
+             match(Tipos.Identificador);
+             if (getContenido() == "=")
+             {
+                 match("=");
+                 Expresion();
+             }
+             else if (getClasificacion() == Tipos.IncrementoTermino)
+             {
+                 if (getContenido() == "++" || getContenido() == "--")
+                 {
+                     match(getContenido());
+                 }
+                 else
+                 {
 
-                    if (getContenido() == "+=")
-                    {
-                        match("+=");
-                    }
-                    else if (getContenido() == "-=")
-                    {
-                        match("-=");
-                    }
-                    Expresion(); 
-                }
-            }
-            else if (getClasificacion() == Tipos.IncrementoFactor)
-            {
-                match(Tipos.IncrementoFactor);
-                if (getContenido() == "*=")
+                     if (getContenido() == "+=")
+                     {
+                         match("+=");
+                     }
+                     else if (getContenido() == "-=")
+                     {
+                         match("-=");
+                     }
+                     Expresion(); 
+                 }
+             }
+             else if (getClasificacion() == Tipos.IncrementoFactor)
+             {
+                if (getContenido() == "*=" || getContenido() == "/="|| getContenido() =="%")
                 {
-                    match("*=");
+                     match(getContenido());
+                     Expresion();
                 }
-                else if (getContenido() == "/=")
-                {
-                    match("/=");
-                }
-                else if (getContenido() == "%=")
-                {
-                    match("%=");
-                }
+                 
+                /* if (getContenido() == "*=")
+                 {
+                     match("*=");
+                 }
+                 if (getContenido() == "/=")
+                 {
+                     match("/=");
+                 }
+                 if (getContenido() == "%=")
+                 {
+                     match("%=");
+                 }
                 else
-                {
-                    match(getContenido());
-                    Expresion();
-                }
-            }
-            match(";");
-        }
+                 {
+                     match(getContenido());
+                     Expresion();
+                 }
+                 */
+             }
+             match(";");
+         }
 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
@@ -314,15 +320,16 @@ namespace LYA1_SINTAXIS1
         //Incremento -> Identificador ++ | --
         private void Incremento()
         {
-        match (Tipos.Identificador);
-        if (getContenido()=="++")
-        {
-           match ("++") ;
-        }
-        else if (getContenido()=="--")
-        {
-            match ("--") ;
-        }
+            match(Tipos.Identificador);
+            if (getContenido() == "++")
+            {
+                match("++");
+            }
+            else if (getContenido() == "--")
+            {
+                match("--");
+            }
+            //match (";") ; 
 
         }
         //Main      -> void main() bloqueInstrucciones
