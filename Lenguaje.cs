@@ -165,62 +165,43 @@ namespace LYA1_SINTAXIS1
 
         //Asignacion -> Identificador (++ | --) | (= Expresion);
         private void Asignacion()
-         {
-             match(Tipos.Identificador);
-             if (getContenido() == "=")
-             {
-                 match("=");
-                 Expresion();
-             }
-             else if (getClasificacion() == Tipos.IncrementoTermino)
-             {
-                 if (getContenido() == "++" || getContenido() == "--")
-                 {
-                     match(getContenido());
-                 }
-                 else
-                 {
-
-                     if (getContenido() == "+=")
-                     {
-                         match("+=");
-                     }
-                     else if (getContenido() == "-=")
-                     {
-                         match("-=");
-                     }
-                     Expresion(); 
-                 }
-             }
-             else if (getClasificacion() == Tipos.IncrementoFactor)
-             {
-                if (getContenido() == "*=" || getContenido() == "/="|| getContenido() =="%")
+        {
+            match(Tipos.Identificador);
+            if (getContenido() == "=")
+            {
+                match("=");
+                Expresion();
+            }
+            else if (getClasificacion() == Tipos.IncrementoTermino)
+            {
+                if (getContenido() == "++" || getContenido() == "--")
                 {
-                     match(getContenido());
-                     Expresion();
+                    match(getContenido());
                 }
-                 
-                /* if (getContenido() == "*=")
-                 {
-                     match("*=");
-                 }
-                 if (getContenido() == "/=")
-                 {
-                     match("/=");
-                 }
-                 if (getContenido() == "%=")
-                 {
-                     match("%=");
-                 }
                 else
-                 {
-                     match(getContenido());
-                     Expresion();
-                 }
-                 */
-             }
-             match(";");
-         }
+                {
+
+                    if (getContenido() == "+=")
+                    {
+                        match("+=");
+                    }
+                    else if (getContenido() == "-=")
+                    {
+                        match("-=");
+                    }
+                    Expresion();
+                }
+            }
+            else if (getClasificacion() == Tipos.IncrementoFactor)
+            {
+                if (getContenido() == "*=" || getContenido() == "/=" || getContenido() == "%")
+                {
+                    match(getContenido());
+                    Expresion();
+                }
+            }
+            match(";");
+        }
 
         //If -> if (Condicion) instruccion | bloqueInstrucciones 
         //      (else instruccion | bloqueInstrucciones)?
