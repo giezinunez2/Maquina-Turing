@@ -228,4 +228,5 @@ namespace LYA1_SINTAXIS1
             return archivo.EndOfStream;
         }
     }
+    
 }

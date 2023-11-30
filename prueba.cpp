@@ -11,7 +11,7 @@ void main()
     x += (3 + 5) * 8 - (10 - 4) / 2;
     x /= (y - 3);
     x--;
-    x *= (x - 7);
+     x *= (x - 7);
 
     printf("\nValor de altura = ");
     scanf("%d", &altura);
