@@ -194,11 +194,9 @@ namespace LYA1_SINTAXIS1
             }
             else if (getClasificacion() == Tipos.IncrementoFactor)
             {
-                if (getContenido() == "*=" || getContenido() == "/=" || getContenido() == "%")
-                {
-                    match(getContenido());
-                    Expresion();
-                }
+                match(getContenido());
+                Expresion();
+
             }
             match(";");
         }
@@ -243,20 +241,20 @@ namespace LYA1_SINTAXIS1
         //While -> while(Condicion) bloqueInstrucciones | Instruccion
         private void While()
         {
+
+            match("while");
+            match("(");
+            Condicion();
+            match(")");
+            if (getContenido() == "{")
             {
-                match("while");
-                match("(");
-                Condicion();
-                match(")");
-                if (getContenido() == "{")
-                {
-                    bloqueInstrucciones();
-                }
-                else
-                {
-                    Instruccion();
-                }
+                bloqueInstrucciones();
             }
+            else
+            {
+                Instruccion();
+            }
+
 
 
         }
@@ -371,5 +369,5 @@ namespace LYA1_SINTAXIS1
             }
         }
     }
-    
+
 }
